@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TOEIC Ascend 4 Kỹ Năng — IELTS 2.0–3.0 → 750/280 → 800+/330+</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <!-- Mobile Sidebar Overlay -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none">
+            <rect width="36" height="36" rx="10" fill="url(#brandGrad)"/>
+            <path d="M9 24L15 17L20 21L27 11" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M22.5 11H27V15.5" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <defs>
+              <linearGradient id="brandGrad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#2563EB"/>
+                <stop offset="1" stop-color="#4F46E5"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">TOEIC Ascend 4K</span>
+          <span class="brand-sub">4 Kỹ năng · 750 → 800+</span>
+        </div>
+      </div>
+
+      <!-- Dynamic Goal Card in Sidebar -->
+      <div class="sidebar-goal-card" id="sidebarGoalCard">
+        <div class="goal-card-top">
+          <span class="goal-label" id="sidebarGoalLabel">Mục tiêu hiện tại</span>
+          <span class="goal-badge" id="sidebarGoalBadge">750</span>
+        </div>
+        <div class="goal-bar-track">
+          <div class="goal-bar-fill" id="sidebarGoalFill" style="width: 28%"></div>
+        </div>
+        <div class="goal-card-meta">
+          <span id="sidebarCurrentScore">Hiện tại: ~220</span>
+          <span id="sidebarNextCap">Kế tiếp: 800+ 🔒</span>
+        </div>
+      </div>
+
+      <nav class="nav-menu" id="navMenu" aria-label="Điều hướng chính">
+        <button class="nav-item active" data-view="dashboard">
+          <span class="nav-icon">📊</span>
+          <span class="nav-label">Tổng quan</span>
+        </button>
+        <button class="nav-item" data-view="roadmap">
+          <span class="nav-icon">🗺️</span>
+          <span class="nav-label">Lộ trình 4 Giai đoạn</span>
+        </button>
+        <button class="nav-item" data-view="vocab">
+          <span class="nav-icon">🃏</span>
+          <span class="nav-label">Từ vựng Flashcards</span>
+          <span class="nav-pill" id="navVocabCount">0</span>
+        </button>
+        <button class="nav-item" data-view="grammar">
+          <span class="nav-icon">📐</span>
+          <span class="nav-label">Ngữ pháp TOEIC</span>
+        </button>
+        <button class="nav-item" data-view="listening">
+          <span class="nav-icon">🎧</span>
+          <span class="nav-label">Luyện Nghe (P1–P4)</span>
+        </button>
+        <button class="nav-item" data-view="reading">
+          <span class="nav-icon">📖</span>
+          <span class="nav-label">Luyện Đọc (P5–P7)</span>
+        </button>
+        <button class="nav-item" data-view="speaking">
+          <span class="nav-icon">🎙️</span>
+          <span class="nav-label">Luyện Nói (Q1–Q11)</span>
+        </button>
+        <button class="nav-item" data-view="writing">
+          <span class="nav-icon">✍️</span>
+          <span class="nav-label">Luyện Viết (Q1–Q8)</span>
+        </button>
+        <button class="nav-item" data-view="mock">
+          <span class="nav-icon">🎯</span>
+          <span class="nav-label">Thi thử & Chấm điểm</span>
+        </button>
+        <button class="nav-item" data-view="mistakes">
+          <span class="nav-icon">📝</span>
+          <span class="nav-label">Sổ tay lỗi sai</span>
+          <span class="nav-pill danger" id="navMistakeCount">0</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="streak-chip">
+          <span>🔥</span>
+          <div>
+            <strong id="sidebarStreak">1 ngày</strong>
+            <small>Chuỗi học tập</small>
+          </div>
+        </div>
+        <div class="xp-chip">
+          <span>⚡</span>
+          <div>
+            <strong id="sidebarXP">0 XP</strong>
+            <small id="sidebarRank">Người mới</small>
+          </div>
+        </div>
+      </div>
+      <div id="saveSyncStatus" style="margin-top:8px;text-align:center;font-size:0.72rem;color:var(--text-light);">
+        💾 Tự động lưu tiến trình
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Mở menu">☰</button>
+          <div>
+            <h1 class="page-title" id="pageTitle">Tổng quan học tập</h1>
+            <p class="page-subtitle" id="pageSubtitle">Khởi đầu từ nền tảng 2.0–3.0 IELTS — Xây gốc chắc, bứt phá 750 TOEIC</p>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <button class="btn btn-sm btn-ai" id="aiTopbarBtn" title="Mở Gia sư AI giải đáp câu hỏi khó">✨ Gia sư AI</button>
+          <button class="goal-upgrade-btn" id="goalUpgradeBtn" title="Xem trạng thái mở khóa mục tiêu 800+">
+            <span class="dot"></span>
+            <span id="goalUpgradeBtnText">Mục tiêu: 750 TOEIC</span>
+          </button>
+          <button class="icon-btn" id="audioSettingsBtn" title="Cài đặt giọng đọc Listening">🔊</button>
+          <button class="icon-btn" id="themeToggleBtn" title="Chuyển giao diện Sáng / Tối">🌙</button>
+        </div>
+      </header>
+
+      <main class="content" id="mainContent">
+        <!-- Dynamic views rendered here -->
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal Container (Goal Unlock / Audio Settings / Backup) -->
+  <div class="modal-backdrop hidden" id="modalBackdrop" role="dialog" aria-modal="true">
+    <div class="modal-card" id="modalCard">
+      <div class="modal-header">
+        <h2 id="modalTitle">Tiêu đề</h2>
+        <button class="icon-btn" id="modalCloseBtn" aria-label="Đóng">✕</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Data Scripts -->
+  <script src="js/data/roadmap.js"></script>
+  <script src="js/data/vocab.js"></script>
+  <script src="js/data/grammar.js"></script>
+  <script src="js/data/listening.js"></script>
+  <script src="js/data/reading.js"></script>
+  <script src="js/data/speaking.js"></script>
+  <script src="js/data/writing.js"></script>
+  <script src="js/data/mock_tests.js"></script>
+  <script src="js/data/mock_tests_extra1.js"></script>
+  <script src="js/data/mock_tests_extra2.js"></script>
+  <!-- Speaking & Writing Interactive Labs -->
+  <script src="js/sw_labs.js"></script>
+  <!-- Embedded Gemini AI Tutor -->
+  <script src="js/ai_tutor.js"></script>
+  <!-- Main App Engine -->
+  <script src="js/app.js"></script>
+</body>
+</html>

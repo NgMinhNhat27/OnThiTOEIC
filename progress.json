@@ -1,0 +1,65 @@
+{
+  "updatedAt": 1796397140317,
+  "currentScore": {
+    "total": 220,
+    "listening": 120,
+    "reading": 100,
+    "speaking": 40,
+    "writing": 40
+  },
+  "targetScore": 750,
+  "unlocked800": false,
+  "theme": "light",
+  "xp": 0,
+  "streak": 1,
+  "lastStudyDate": "2026-12-15",
+  "completedTasks": {},
+  "dailyDone": {
+    "date": "2026-12-15",
+    "ids": []
+  },
+  "vocabSRS": {},
+  "grammarAnswers": {},
+  "listeningAnswers": {},
+  "readingAnswers": {},
+  "speakingRubrics": {},
+  "writingDrafts": {},
+  "activeMockDraft": null,
+  "session": {
+    "view": "dashboard",
+    "vocabTier": "all",
+    "vocabIdx": 0,
+    "grammarId": "g_pos",
+    "listeningPart": "part1",
+    "listeningIdx": {
+      "part1": 0,
+      "part2": 0,
+      "part3": 0,
+      "part4": 0
+    },
+    "readingPart": "part5",
+    "readingIdx": {
+      "part6": 0,
+      "part7": 0
+    },
+    "mockFilter": "all",
+    "spTab": "readAloud",
+    "spIdx": {
+      "readAloud": 0,
+      "describePicture": 0,
+      "respondQuestions": 0,
+      "infoTable": 0,
+      "opinion": 0
+    },
+    "wrTab": "pictureSentences",
+    "wrIdx": {
+      "pictureSentences": 0,
+      "emails": 0,
+      "essays": 0
+    }
+  },
+  "mistakes": [],
+  "mockHistory": [],
+  "audioRate": 1,
+  "audioVoiceURI": ""
+}

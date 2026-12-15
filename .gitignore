@@ -1,0 +1,8 @@
+# Không đẩy API Key và dữ liệu tiến trình cá nhân lên GitHub
+.env
+progress.json
+progress.json.tmp
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
